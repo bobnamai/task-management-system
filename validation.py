@@ -8,6 +8,8 @@ def validate_task_title(title):
 def validate_task_description(description):
     if not isinstance(description, str) or not description.strip():
         return False, "Description cannot be empty."
+    if len(description) > 500:
+        return False, "Description cannot exceed 500 characters."
     return True, ""   
     
 def validate_due_date(due_date):
@@ -17,4 +19,7 @@ def validate_due_date(due_date):
         datetime.strptime(due_date.strip(), "%Y-%m-%d")
         return True, ""
     except ValueError:
-        return False, "Invalid due date format. Please use YYYY-MM-DD."
+        try:
+            raise ValueError("Invalid due date format. Please use YYYY-MM-DD.")
+        except ValueError as err:
+            return False, str(err)
